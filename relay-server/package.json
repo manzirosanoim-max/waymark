@@ -1,0 +1,14 @@
+{
+  "name": "waymark-relay",
+  "version": "1.0.0",
+  "description": "WebSocket relay for Waymark parties, pings and waypoints",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/relay.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" },
+  "license": "MIT"
+}

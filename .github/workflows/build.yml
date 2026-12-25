@@ -1,0 +1,23 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: relay-server } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+  mod:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: client-mod } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with: { name: waymark-jar, path: client-mod/build/libs/*.jar }
