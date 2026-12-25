@@ -36,3 +36,7 @@ def coreTest = tasks.register('coreTest', JavaExec) {
 tasks.named('check') {
 	dependsOn coreTest
 }
+tasks.withType(Test).configureEach {
+    failOnNoDiscoveredTests = false
+}
+
